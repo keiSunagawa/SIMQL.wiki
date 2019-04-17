@@ -143,3 +143,7 @@ users :> $`COUNT(?)`(id)
 
 SELECT COUNT(id) FROM users
 ```
+
+## Sub Query
+[wip]  
+un implements.
