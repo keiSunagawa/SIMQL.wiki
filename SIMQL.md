@@ -1,4 +1,4 @@
-## Syntax
+## Statements
 SIMQL composed by `FROM` `SELECT` `WHERE` `ORDER` `LIMIT` `GROUP BY` statements.  
 in this part to do explain these, one by one.  
 
