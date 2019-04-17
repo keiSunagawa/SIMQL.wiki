@@ -1,6 +1,6 @@
 ## Syntax
-SIMQL structured by `FROM` `SELECT` `WHERE` `ORDER` `LIMIT` `GROUP BY` statements.  
-in this part to do explain these one by one.  
+SIMQL composed by `FROM` `SELECT` `WHERE` `ORDER` `LIMIT` `GROUP BY` statements.  
+in this part to do explain these, one by one.  
 
 ### FROM
 ```
@@ -8,7 +8,7 @@ users    << tasks  ?> id == $1.assign_user_id
 ~~TABLE  ~~~JOIN   ~~~~~~~~~~~~~~~~~~~ON~~~~
 ```
 
-`FROM` statement structured by `TABLE` `JOIN` `ON` statements.  
+`FROM` statement composed by `TABLE` `JOIN` `ON` statements.  
 `TABLE` is single table name.  
 SIMQL queries are minimally composed of only table statements.  
 i.e.  
@@ -68,3 +68,49 @@ users ?> age >= 18 && team_id != null
 `WHERE` statement is search conditions.  
 can be used operators `==` `!=` `>=` `<=` `>` `<` and logical operators `&&` `||`.  
 `<column> == null` and `<column> != null` replace `IS NULL` and `IS NOT NULL` in transpile time.  
+
+### ORDER
+[wip]  
+order statement unstable.  
+only write example. 
+```
+users \> age
+
+⇣⇣⇣⇣
+
+SELECT * FROM users ORDER BY age ASC
+---
+users /> age
+
+⇣⇣⇣⇣
+
+SELECT * FROM users ORDER BY age DESC
+
+```
+
+### LIMIT
+```
+users @ 10 - 5
+      ~~~LIMIT
+```
+`LIMIT` statement composed limit number( `@ n` ) and offset number( `- n` ).
+offset number is optional.  
+```
+users @ 10
+⇣⇣⇣⇣
+
+SELECT * FROM users LIMIT 10
+---
+users @ 10 - 5
+⇣⇣⇣⇣
+
+SELECT * FROM users LIMIT 10 OFFSET 5
+```
+
+### GROUP BY
+[wip]  
+un implements.
+
+## Call and Raw
+Call and Raw syntax, 
+### Call
