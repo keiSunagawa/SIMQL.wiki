@@ -20,7 +20,7 @@ SELECT id, name FROM users WHERE age >= 18
 
 ## FIMQL
 FIMQL language for defining function.  
-can be used function to SIMQL query,  from defined in FIMQL.
+functions used in SIMQL must be defined in FIMQL
 
 ```
 define {
