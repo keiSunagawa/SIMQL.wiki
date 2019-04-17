@@ -41,3 +41,20 @@ condition syntax ( `?> ...` )explain on `WHERE` part.
 ```
 cats << cats ?> parent_id == $1.id >< breed ?> $1.breed_id == $2.id << popularity ?> $3.breed_id == $2.id
 ```
+
+### SELECT
+```
+users :> id name age
+      ~~~~~~SELECT~~
+```
+`SELECT` statement is sequenced column names.  
+can be used accessor symbol( `\$[0-9]` ) in column name.
+accessor symbol is decoded to table name, with index number position.
+```
+users << tasks ?> ... :> $0.name $1.title
+
+⇣⇣⇣⇣
+
+SELECT users.name, tasks.title FROM users LEFT JOIN tasks ON ...
+```
+(index is `0` started.)
