@@ -57,4 +57,14 @@ users << tasks ?> ... :> $0.name $1.title
 
 SELECT users.name, tasks.title FROM users LEFT JOIN tasks ON ...
 ```
-(index is `0` started.)
+(index is `0` started.)  
+if no select statement, transpile to `SELECT *` .  
+
+### WHERE
+```
+users ?> age >= 18 && team_id != null 
+      ~~~~~~~~WHERE~~~~~~~~~~~~~~~~~~
+```
+`WHERE` statement is search conditions.  
+can be used operators `==` `!=` `>=` `<=` `>` `<` and logical operators `&&` `||`.  
+`<column> == null` and `<column> != null` replace `IS NULL` and `IS NOT NULL` in transpile time.  
