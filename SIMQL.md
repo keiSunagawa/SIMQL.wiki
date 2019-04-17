@@ -5,7 +5,7 @@ in this part to do explain these one by one.
 ### FROM
 ```
 users    << tasks  ?> id == $1.assign_user_id
-~~TABLE  ~~~JOIN   ~~~~~~~~~~~~ON
+~~TABLE  ~~~JOIN   ~~~~~~~~~~~~~~~~~~~ON~~~~
 ```
 
 `FROM` statement structured by `TABLE` `JOIN` `ON` statements.  
@@ -34,4 +34,10 @@ users >< tasks
 ⇣⇣⇣⇣
 
 FROM users INNER JOIN tasks 
+```
+condition syntax ( `?> ...` )explain on `WHERE` part.
+
+`JOIN` `ON` can repeat many.
+```
+cats << cats ?> parent_id == $1.id >< breed ?> $1.breed_id == $2.id << popularity ?> $3.breed_id == $2.id
 ```
