@@ -16,7 +16,7 @@ users      :> id name  ?> age >= 18
 
 SELECT id, name FROM users WHERE age >= 18
 ```
-[more Document](./)  
+[[more Document|SIMQL]]
 
 ## FIMQL
 FIMQL language for defining function.  
