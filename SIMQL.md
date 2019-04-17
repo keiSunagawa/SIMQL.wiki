@@ -20,7 +20,7 @@ users
 SELECT * FROM users
 ```  
 
-`JOIN` `ON` is  right table name and join conditions.
+`JOIN` `ON` is  right table name and join conditions.  
 `<<` is `LEFT OUTER JOIN` symbol. if hope you `INNNER JOIN`, `><` symbol use.
 ```
 users << tasks
