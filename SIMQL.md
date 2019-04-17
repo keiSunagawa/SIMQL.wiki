@@ -112,5 +112,34 @@ SELECT * FROM users LIMIT 10 OFFSET 5
 un implements.
 
 ## Call and Raw
-Call and Raw syntax, 
+Call and Raw is special syntax, can apply each place.
+
 ### Call
+```
+users :> $c(id) ?> $like(name, "k")
+         ~Call~    ~~~Call~~~~~~~~~~
+```
+`Call` is function call, from FIMQL definition functions.  
+function is return query parts.  
+```
+users :> $c(id) ?> $like(name, "k")
+
+⇣⇣⇣⇣
+
+users :> $`COUNT(?)`(id) ?> $`? LIKE(?)`(name, "%k%")
+```
+
+### Raw
+```
+users :> $`COUNT(?)`(id) ?> $`EXISTS (SELECT * FROM them WHERE id == users.team_id)`
+         ~~Raw~~~~~~~~~~    ~~~~Raw~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+`Raw` is can write raw SQL.  
+`Raw` syntax take args and apply place holder.  
+```
+users :> $`COUNT(?)`(id)
+
+⇣⇣⇣⇣
+
+SELECT COUNT(id) FROM users
+```
