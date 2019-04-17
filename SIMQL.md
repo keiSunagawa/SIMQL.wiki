@@ -11,7 +11,7 @@ users    << tasks  ?> id == $1.assign_user_id
 `FROM` statement structured by `TABLE` `JOIN` `ON` statements.  
 `TABLE` is single table name.  
 SIMQL queries are minimally composed of only table statements.  
-e.q 
+i.e.  
 ```
 users
 
@@ -19,3 +19,19 @@ users
 
 SELECT * FROM users
 ```  
+
+`JOIN` `ON` is  right table name and join conditions.
+`<<` is `LEFT OUTER JOIN` symbol. if hope you `INNNER JOIN`, `><` symbol use.
+```
+users << tasks
+
+⇣⇣⇣⇣
+
+FROM users LEFT JOIN tasks 
+---
+users >< tasks
+
+⇣⇣⇣⇣
+
+FROM users INNER JOIN tasks 
+```
