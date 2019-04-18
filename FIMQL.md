@@ -24,25 +24,41 @@ Expr type is query parts.
 q syntax( `q{...}` ) is the only way to writing query in FIMQL.  
 all type can return as Expr type.  
 e.g.  
-```
-defun f(x: Number) => Expr {
-  $x // type Expr, actual Number. but compile success.
-}
-```
+  ```
+  defun f(x: Number) => Expr {
+    $x // type Expr, actual Number. but compile success.
+  }
+  ```
 
 - Function  
 literal:  
-```
-(x: String) => Boolean {
-   ...
-}
-(n1: Number, n2: Number) => Number {
-   ...
-}
-```
-type signature:  
-```
-String => Boolean
-Number => Number => Number
-(String => Number) => Expr
-```
+  ```
+  (x: String) => Boolean {
+     ...
+  }
+  (n1: Number, n2: Number) => Number {
+     ...
+  }
+  ```
+  type signature:  
+  ```
+  String => Boolean
+  Number => Number => Number
+  (String => Number) => Expr
+  ```
+  Function type is must take one args.
+  function literal with two or more arguments is replaced one args function,  
+  this function return function type.  
+  ```
+  (n1: Number, n2: Number) => Number {
+     $add($n1, $n2)
+  }
+
+  ⇣⇣⇣⇣ like
+
+  (n1: Number) => Number => Number {
+    (n2: Number) => Number {
+      $add($n1, $n2)
+    }
+  }
+  ```
