@@ -62,3 +62,15 @@ literal:
     }
   }
   ```
+## definition
+can define to functions and constants for use in SIMQL query.  
+### const  
+[wip] un implements.
+
+### defun  
+```
+defun id_number(x: Number) => Number {
+  $x
+}
+```
+defun is symbol for define to function.
