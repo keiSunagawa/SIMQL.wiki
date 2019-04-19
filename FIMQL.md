@@ -62,15 +62,26 @@ literal:
     }
   }
   ```
-## definition
+## Definition
 can define to functions and constants for use in SIMQL query.  
+these must writed in `define` block.  
+```
+define {
+  const ...
+  defun ...
+}
+```
+
 ### const  
 [wip] un implements.
 
 ### defun  
 ```
-defun id_number(x: Number) => Number {
-  $x
+defun mul_three(x: Number) => Number {
+  let y = 3
+  $mul($x, $y)
 }
 ```
 defun is symbol for define to function.
+function body is composed by some `let` bind and return value.
+- let
