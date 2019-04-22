@@ -30,6 +30,15 @@ e.g.
   }
   ```
 
+- List  
+literal: `nil<String>`  
+List type is Linked List.  
+this type make from `$cons` function.
+  ```
+  $cons(3, $cons(2, $cons(1, nil<Number>)))
+  ```
+  use `nil<T>` terminate List. `nil<T>` 's Generics is List elements type.
+
 - Function  
 literal:  
   ```
