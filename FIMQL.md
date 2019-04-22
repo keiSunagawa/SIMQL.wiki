@@ -55,7 +55,7 @@ literal:
   Number => Number => Number
   (String => Number) => Expr
   ```
-  Function type is must take one args.
+  Function type is must take one args.  
   function literal with two or more arguments is replaced one args function,  
   this function return function type.  
   ```
@@ -92,5 +92,34 @@ defun mul_three(x: Number) => Number {
 }
 ```
 defun is symbol for define to function.
-function body is composed by some `let` bind and return value.
-- let
+function body is composed by some `let` bind and return value.  
+- let  
+`let` symbol do binding value to variable.  
+
+- Generics  
+FIMQL function can use Generics.
+how to define it, attach `<T>`  on before parameter list.
+( `T` is any UPPER CASE symbol.)  
+define Generics symbol can using parameter type or body.  
+  ```
+  defun my_eq<T>(a: T, b: T) => Boolean {
+    ...
+  }
+  ```
+  applying an args, type of `T` is decide.  
+  ```
+  $my_eq(1, 2) // = my_eq(a: Number, b: Number) => Boolean
+  ```
+
+## Architecture  
+### evaluation strategy  
+FIMQL evaluation strategy is lazy evaluation.  
+`if` statement is function on FIMQL.  ( `$if<T>(cond: Boolean, then: T, else: T)` )  
+  ```
+  let succ = (a: Number) => Number {
+    a + 1
+  }
+  $if($cond, $suuc(1), $suuc(2))
+  ```
+  when FIMQL used strict evaluation, evaluated for both, `then` and `else`. that is unnecessary cost.  
+  other, various statement is a function, in FIMQL.  
