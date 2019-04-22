@@ -52,4 +52,4 @@ if cond is true, evalute `then` argument. else `else` argument.
 print value to standard output.  
 
 ## Predef
-please see [file.](https://github.com/keiSunagawa/SIMQL/blob/master/simql/predef.smql). 
+please see [file](https://github.com/keiSunagawa/SIMQL/blob/master/simql/predef.smql).
