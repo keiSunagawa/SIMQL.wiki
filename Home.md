@@ -36,3 +36,4 @@ users ?> id == $succ(3)
 users ?> id == 4
 ```
 [more Document](./)  
+[functions API](./API document)  
