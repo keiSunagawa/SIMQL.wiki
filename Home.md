@@ -35,5 +35,5 @@ users ?> id == $succ(3)
 
 users ?> id == 4
 ```
-[[more Document|FIMQL]]
+[[more Document|FIMQL]]  
 [[functions API|API document]]
